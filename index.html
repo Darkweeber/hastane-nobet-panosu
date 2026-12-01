@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nöbet ve Duyuru Panosu</title>
+  <meta name="description" content="Hastane bekleme alanları ve koridor ekranları için nöbetçi listesi ve duyuru panosu.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b1f3a'/%3E%3Cpath d='M13 7h6v6h6v6h-6v6h-6v-6H7v-6h6z' fill='%2322c3c3'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/stil.css">
+</head>
+<body class="pano">
+  <div id="ornek-uyari" class="ornek-uyari" hidden>
+    Örnek veriler gösteriliyor — kendi nöbet listenizi <a href="yonetim.html">yönetim sayfasından</a> girin.
+  </div>
+
+  <header class="pano-ust">
+    <div>
+      <h1 id="kurum">Hastane</h1>
+      <p class="alt-baslik">Nöbet ve Duyuru Panosu</p>
+    </div>
+    <div class="saat-kutusu" aria-live="off">
+      <div id="saat" class="saat">--:--</div>
+      <div id="tarih" class="tarih"></div>
+    </div>
+  </header>
+
+  <main class="pano-govde">
+    <section class="nobet-bolumu" aria-labelledby="nobet-baslik">
+      <div class="bolum-baslik">
+        <h2 id="nobet-baslik">Bugünün Nöbetçileri</h2>
+        <span id="nobet-aciklama" class="rozet"></span>
+      </div>
+      <div id="nobet-listesi" class="nobet-izgara"></div>
+    </section>
+
+    <aside class="duyuru-bolumu" aria-labelledby="duyuru-baslik">
+      <div class="bolum-baslik">
+        <h2 id="duyuru-baslik">Duyurular</h2>
+        <span id="duyuru-sayac" class="rozet"></span>
+      </div>
+      <div id="duyuru-alani" class="duyuru-kart" aria-live="polite"></div>
+      <div id="duyuru-noktalar" class="noktalar" aria-hidden="true"></div>
+    </aside>
+  </main>
+
+  <footer class="pano-alt">
+    <span class="yarin-etiket">Yarın</span>
+    <div class="kayan-yazi"><div id="yarin-listesi" class="kayan-icerik"></div></div>
+    <button id="tam-ekran" class="ikon-dugme" type="button" title="Tam ekran (F)" aria-label="Tam ekran">⛶</button>
+    <a class="ikon-dugme" href="yonetim.html" title="Yönetim" aria-label="Yönetim sayfası">⚙</a>
+  </footer>
+
+  <script src="js/cekirdek.js"></script>
+  <script src="js/kaynak.js"></script>
+  <script src="js/pano.js"></script>
+</body>
+</html>

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yönetim — Nöbet ve Duyuru Panosu</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b1f3a'/%3E%3Cpath d='M13 7h6v6h6v6h-6v6h-6v-6H7v-6h6z' fill='%2322c3c3'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/stil.css">
+</head>
+<body class="yonetim">
+  <header class="yonetim-ust">
+    <div>
+      <h1>Pano Yönetimi</h1>
+      <p id="kaynak-bilgisi" class="kaynak-bilgisi"></p>
+    </div>
+    <a class="dugme ikincil" href="index.html">← Panoyu aç</a>
+  </header>
+
+  <div id="ornek-bilgi" class="bilgi-kutusu" hidden>
+    Şu an <strong>örnek veriler</strong> görüntüleniyor. Bir değişiklik yaptığınızda bu veriler tarayıcıya kaydedilir.
+    Sıfırdan başlamak için en alttaki <em>Tüm verileri sil</em> düğmesini kullanın.
+  </div>
+
+  <main class="yonetim-izgara">
+    <!-- Nöbet ekle -->
+    <section class="kart">
+      <h2>Nöbet ekle</h2>
+      <form id="nobet-formu" class="form" autocomplete="off">
+        <label>Tarih
+          <input type="date" name="tarih" required>
+        </label>
+        <label>Birim
+          <input type="text" name="birim" list="birim-secenekleri" placeholder="Acil Servis" required maxlength="80">
+          <datalist id="birim-secenekleri"></datalist>
+        </label>
+        <label>Ad soyad
+          <input type="text" name="ad" placeholder="Dr. Ayşe Yılmaz" required maxlength="80">
+        </label>
+        <label>Dahili (isteğe bağlı)
+          <input type="text" name="dahili" inputmode="numeric" placeholder="2100" maxlength="12">
+        </label>
+        <button class="dugme" type="submit">Nöbet ekle</button>
+      </form>
+    </section>
+
+    <!-- Nöbet listesi -->
+    <section class="kart genis" id="nobet-tablosu-bolumu">
+      <div class="kart-baslik">
+        <h2>Nöbet listesi</h2>
+        <div class="hafta-gezgini">
+          <button id="onceki-hafta" class="dugme ikincil kucuk" type="button" aria-label="Önceki hafta">◀</button>
+          <input id="hafta-basi" type="date" aria-label="Başlangıç tarihi">
+          <button id="sonraki-hafta" class="dugme ikincil kucuk" type="button" aria-label="Sonraki hafta">▶</button>
+          <button id="bugune-don" class="dugme ikincil kucuk" type="button">Bugün</button>
+          <button id="yazdir" class="dugme ikincil kucuk" type="button">Yazdır</button>
+        </div>
+      </div>
+      <p id="yazdir-baslik" class="yazdir-baslik"></p>
+      <div class="tablo-kap">
+        <table class="tablo">
+          <thead>
+            <tr><th>Tarih</th><th>Birim</th><th>Nöbetçi</th><th>Dahili</th><th class="islem"><span class="gizli">İşlem</span></th></tr>
+          </thead>
+          <tbody id="nobet-tablosu"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Duyuru ekle -->
+    <section class="kart">
+      <h2>Duyuru ekle</h2>
+      <form id="duyuru-formu" class="form" autocomplete="off">
+        <label>Başlık
+          <input type="text" name="baslik" required maxlength="120">
+        </label>
+        <label>Metin
+          <textarea name="metin" rows="4" maxlength="1000"></textarea>
+        </label>
+        <div class="satir">
+          <label>Başlangıç
+            <input type="date" name="baslangic">
+          </label>
+          <label>Bitiş
+            <input type="date" name="bitis">
+          </label>
+        </div>
+        <label>Öncelik
+          <select name="oncelik">
+            <option value="normal">Normal</option>
+            <option value="yuksek">Önemli (öne çıkar, kırmızı)</option>
+          </select>
+        </label>
+        <button class="dugme" type="submit">Duyuru ekle</button>
+      </form>
+    </section>
+
+    <!-- Duyurular -->
+    <section class="kart genis">
+      <h2>Duyurular</h2>
+      <ul id="duyuru-listesi" class="duyuru-listesi"></ul>
+    </section>
+
+    <!-- Ayarlar -->
+    <section class="kart">
+      <h2>Ayarlar</h2>
+      <form id="ayar-formu" class="form">
+        <label>Kurum adı
+          <input type="text" name="kurum" required maxlength="100">
+        </label>
+        <label>Nöbet değişim saati
+          <input type="time" name="degisimSaati" required>
+        </label>
+        <label>Duyuru geçiş süresi (saniye)
+          <input type="number" name="duyuruSuresiSn" min="3" max="120" required>
+        </label>
+        <button class="dugme" type="submit">Kaydet</button>
+      </form>
+    </section>
+
+    <!-- Veri -->
+    <section class="kart genis">
+      <h2>Veri</h2>
+      <p class="aciklama">
+        Veriler bu tarayıcıda saklanır. Panoyu başka bir bilgisayarda göstermek için verileri dışa aktarıp
+        o bilgisayarda içe aktarın ya da dosyayı sunucuda <code>veri.json</code> adıyla yayınlayın.
+      </p>
+      <div class="dugme-grubu">
+        <button id="disa-aktar" class="dugme ikincil" type="button">JSON olarak dışa aktar</button>
+        <label class="dugme ikincil dosya-dugmesi">JSON içe aktar
+          <input id="ice-aktar" type="file" accept="application/json,.json">
+        </label>
+        <button id="ornek-yukle" class="dugme ikincil" type="button">Örnek verileri yükle</button>
+        <button id="tumunu-sil" class="dugme tehlike" type="button">Tüm verileri sil</button>
+      </div>
+    </section>
+  </main>
+
+  <div id="bildirim" class="bildirim" role="status" aria-live="polite" hidden></div>
+
+  <script src="js/cekirdek.js"></script>
+  <script src="js/kaynak.js"></script>
+  <script src="js/yonetim.js"></script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+{
+  "surum": 1,
+  "ayarlar": {
+    "kurum": "Örnek Devlet Hastanesi",
+    "degisimSaati": "08:00",
+    "duyuruSuresiSn": 12
+  },
+  "birimler": ["Acil Servis", "Dahiliye", "Eczane", "Bilgi İşlem"],
+  "nobetler": [
+    { "tarih": "2026-12-01", "birim": "Acil Servis", "ad": "Dr. Ayşe Yılmaz", "dahili": "2100" },
+    { "tarih": "2026-12-01", "birim": "Dahiliye", "ad": "Dr. Mehmet Kaya", "dahili": "2110" },
+    { "tarih": "2026-12-01", "birim": "Eczane", "ad": "Ecz. Derya Aksoy", "dahili": "2160" },
+    { "tarih": "2026-12-01", "birim": "Bilgi İşlem", "ad": "Okan Polat", "dahili": "2170" },
+    { "tarih": "2026-12-02", "birim": "Acil Servis", "ad": "Dr. Ali Çelik", "dahili": "2100" }
+  ],
+  "duyurular": [
+    {
+      "baslik": "HBYS planlı bakım çalışması",
+      "metin": "Cumartesi 02:00–04:00 arasında HBYS'de planlı bakım yapılacaktır.",
+      "baslangic": "2026-12-01",
+      "bitis": "2026-12-06",
+      "oncelik": "yuksek"
+    },
+    {
+      "baslik": "Personel grip aşısı",
+      "metin": "Aşı olmak isteyen personel Enfeksiyon Kontrol Hemşireliği ile iletişime geçebilir.",
+      "baslangic": "2026-12-01",
+      "bitis": "",
+      "oncelik": "normal"
+    }
+  ]
+}

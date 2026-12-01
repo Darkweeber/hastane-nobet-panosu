@@ -1,0 +1,15 @@
+{
+  "name": "hastane-nobet-panosu",
+  "version": "1.0.0",
+  "description": "Hastane nöbet ve duyuru panosu — TV/bekleme alanı ekranları için sunucusuz web uygulaması",
+  "private": true,
+  "license": "MIT",
+  "author": "Berat Çağlar",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "start": "python3 -m http.server 8080"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
